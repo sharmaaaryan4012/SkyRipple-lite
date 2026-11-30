@@ -46,7 +46,7 @@ In the simulation, reactionary (knock-on) delay correlates with the BTS late-air
 
 ## How it is built
 
-- Simulation and agents: Python discrete-event engine with Google Gemini models producing structured JSON proposals, behind a FastAPI service (run offline to produce the scenarios)
+- Simulation and agents: Python discrete-event engine with LLM agents producing structured JSON proposals, behind a FastAPI service (run offline to produce the scenarios)
 - Site: Next.js (App Router, static export), React, TypeScript, Tailwind CSS, deck.gl, Recharts, Framer Motion
 - Source for the site: https://github.com/sharmaaaryan4012/SkyRipple-lite
 
