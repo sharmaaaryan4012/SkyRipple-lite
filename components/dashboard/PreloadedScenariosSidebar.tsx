@@ -57,12 +57,12 @@ export const PRELOADED_SCENARIOS: PreloadedScenarioConfig[] = [
     shortLabel: "Nominal Baseline",
     tag: "Baseline",
     tagColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-    desc: "Normal published schedule operations • $0 cost variance across 340 airports",
+    desc: "Normal published schedule operations • $0 cost variance across 343 airports",
     savings: "$0 Δ (Nominal Airspace)",
     rawCost: "$0 Variance",
     badge: "Nominal Baseline",
     latency: "Steady-State",
-    metrics: ["582,410 Legs", "0 Misconnections", "Crew Rest Rules (FAA) Met"],
+    metrics: ["582,304 Legs", "0 Misconnections", "Crew Rest Rules (FAA) Met"],
   },
 ];
 

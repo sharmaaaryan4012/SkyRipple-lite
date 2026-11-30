@@ -10,7 +10,7 @@ Commercial airline operations control centers (OCCs) face cascading flight delay
 
 ## Key Results
 
-- **582,410 Flight Legs Across 340 Hubs:** Modeled full-scale US domestic airspace operations spanning 14 major carriers using Bureau of Transportation Statistics (BTS) baseline schedules.
+- **582,304 Flight Legs Across 343 Airports:** Modeled full-scale US domestic airspace operations spanning 14 major carriers using December 2025 Bureau of Transportation Statistics (BTS) On-Time Performance data, with 5,729 aircraft and 6,756 gates.
 - **60 FPS Hardware-Accelerated Rendering:** Maintained smooth client-side WebGL telemetry animation across thousands of simultaneous airborne flights via deck.gl instanced rendering.
 - **<20s Consensus Recovery Latency & 100% Invariant Compliance:** Evaluated 5 autonomous OCC recovery agents against FAA Part 117 duty limits and aircraft flow conservation, achieving zero orphan tails and saving $145K–$386K in arbitrated operational cascade costs.
 
@@ -28,8 +28,8 @@ SkyRipple-lite is architected into three primary tiers: a ground-truth data plan
 ```mermaid
 flowchart TB
     subgraph DataPlane["1. Ground-Truth Data & World Model"]
-        BTS["BTS TransStats Database<br/>(582,410 Legs · 14 Carriers)"]
-        FAA["FAA Registry & OurAirports<br/>(340 Hubs · 5,729 Aircraft)"]
+        BTS["BTS TransStats Database<br/>(582,304 Legs · 14 Carriers)"]
+        FAA["FAA Registry & OurAirports<br/>(343 Airports · 5,729 Aircraft)"]
         World["Synthetic Schedule Normalizer<br/>(190K Crew Pairings · 1.95M Daily Pax)"]
         BTS --> World
         FAA --> World
@@ -79,7 +79,7 @@ flowchart TB
 
 ## How It Works
 
-1. **Schedule Ingestion:** BTS TransStats baseline data is normalized into 582,410 flight legs across 340 airports with linked aircraft tail rotations, crew duty schedules, and passenger connection graphs.
+1. **Schedule Ingestion:** BTS TransStats baseline data is normalized into 582,304 flight legs across 343 airports with linked aircraft tail rotations, crew duty schedules, and passenger connection graphs.
 2. **Disruption Injection:** A disruption scenario (such as a 60% runway capacity reduction at ORD) is introduced, initiating a 5.19× exponential delay cascade across downstream flights.
 3. **Multi-Agent Negotiation:**
    - **Aircraft Controller (`ACFT`)** detects turnaround buffer collapse and negotiates tail swaps between inbound and outbound transcon flights.
@@ -135,7 +135,7 @@ The output files are generated in the `/out` directory.
 
 ## Evaluation
 
-- **Dataset:** Bureau of Transportation Statistics (BTS) TransStats baseline schedule (December 2025), encompassing 582,410 commercial flight legs across 340 US commercial airports and 14 major domestic carriers, merged with the FAA Aircraft Registry and OurAirports geographical metadata.
+- **Dataset:** Bureau of Transportation Statistics (BTS) TransStats baseline schedule (December 2025), encompassing 582,304 commercial flight legs across 343 US commercial airports and 14 major domestic carriers, merged with the FAA Aircraft Registry and OurAirports geographical metadata.
 - **Baselines:** Unmitigated Delay Cascade Baseline (unconstrained exponential delay propagation without OCC intervention) compared against the Nominal Published Baseline.
 - **Metrics:**
   - *Cascade Multiplier:* Downstream delay propagation factor relative to the root disruption (measured at 5.19× unmitigated).

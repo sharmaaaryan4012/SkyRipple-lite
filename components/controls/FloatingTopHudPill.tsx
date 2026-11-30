@@ -32,7 +32,7 @@ export function FloatingTopHudPill({
     return Math.round(scenario.impactSummary.totalCostUsd.typical * 0.75);
   }, [isDisrupted, recovery, slug, scenario.impactSummary.totalCostUsd.typical]);
 
-  const totalFlights = scenario.meta.recordCounts?.flightLegCount ?? 582410;
+  const totalFlights = scenario.meta.recordCounts?.flightLegCount ?? 582304;
   const impact = scenario.impactSummary;
   const grossCost = isDisrupted ? (impact.totalCostUsd.typical || (slug.includes("multi") ? 520000 : 181375)) : 0;
 

@@ -1,0 +1,67 @@
+# SkyRipple: full product description
+
+> SkyRipple is an interactive airline disruption simulator for US domestic air traffic, with a team of AI operations agents that recover the disruption under hard safety rules. It is designed and built by Aaryan Sharma (https://www.saaryan.com/). Live site: https://skyripple.saaryan.com/
+
+## What SkyRipple is
+
+Airline Operations Control Centers (OCCs) deal with cascading delays: one late aircraft or one closed runway pushes delay onto later flights flown by the same aircraft, runs crews into their legal duty limits, fills up gates and makes passengers miss connections. SkyRipple simulates that cascade across a real day of US domestic flights and shows what an agentic recovery team would do about it.
+
+Category: airline operations simulation, delay propagation modeling, disruption recovery, multi-agent AI, aviation analytics.
+
+The public site, SkyRipple Lite, is a static Next.js app that runs fully in the browser and replays precomputed scenarios, so no account or install is needed.
+
+## Data
+
+- Bureau of Transportation Statistics (BTS) on-time performance data for December 2025: 582,304 commercial flight legs across 14 major carriers and 343 airports
+- FAA aircraft registry and OurAirports geographic data
+- Synthetic crew pairings and passenger itineraries generated on top of the real schedule
+
+In the simulation, reactionary (knock-on) delay correlates with the BTS late-aircraft delay field at roughly r = +0.60.
+
+## How it works
+
+1. Schedule ingestion: the BTS schedule is normalized into flight legs linked by aircraft tail rotations, crew duty schedules and passenger connections.
+2. Disruption injection: a scenario such as a 60% runway capacity cut at Chicago O'Hare is applied, and a discrete-event engine propagates the delay through aircraft, crew, gates and passengers.
+3. Multi-agent recovery: five agents propose actions.
+   - Aircraft controller: tail swaps when turnaround buffers collapse
+   - Crew controller: reserve crew calls before FAA Part 117 duty limits are exceeded
+   - Passenger controller: proactive rebooking of stranded itineraries
+   - Gate controller: reroutes arrivals to free gates or hardstands
+   - Duty manager: weighs all proposals against a net cost objective and commits a plan
+4. Verification: every action is checked against hard rules (no aircraft left without its next flight, no crew duty breaches). The plan is re-simulated, and if it would cost more than doing nothing it is discarded.
+5. Visualization: the result streams into the control room, where you scrub through the day and inspect the map, the costs and the agent decision log.
+
+## Features
+
+- Nationwide WebGL flight map (deck.gl) with delay severity coloring, route arcs and tail-number inspection
+- A single 24-hour time cursor that keeps the map, cost charts and agent log in sync, with 1x, 2x and 4x playback
+- Scenarios: normal published schedule, single-hub outage, multi-hub winter storm; day, week and month horizons
+- Financial and carrier exposure analytics: cumulative delay cost, misconnected passengers, cancellations, per-carrier losses, CSV and JSON export
+- Agent arbitration ledger that explains each recovery decision
+
+## Results shown on the site
+
+- A headline cascade scenario in which the recovery plan saves about $145K in modeled disruption cost compared with the unrecovered run
+- A 5.19x cost propagation multiplier in the O'Hare runway scenario
+
+## How it is built
+
+- Simulation and agents: Python discrete-event engine with LLM agents producing structured JSON proposals, behind a FastAPI service (run offline to produce the scenarios)
+- Site: Next.js (App Router, static export), React, TypeScript, Tailwind CSS, deck.gl, Recharts, Framer Motion
+- Source for the site: https://github.com/sharmaaaryan4012/SkyRipple-lite
+
+## Pages
+
+- Home: https://skyripple.saaryan.com/
+- Control room (simulator): https://skyripple.saaryan.com/simulation
+- Project overview: https://skyripple.saaryan.com/case-study
+- Product journey: https://skyripple.saaryan.com/product-journey
+- Pitch deck: https://skyripple.saaryan.com/pitch-deck
+- Case study on the maker's portfolio: https://www.saaryan.com/cases/skyripple-agentic-simulator/
+
+## Links
+
+- Short summary for LLMs: https://skyripple.saaryan.com/llms.txt
+- Maker's portfolio: https://www.saaryan.com/
+- GitHub: https://github.com/sharmaaaryan4012
+- LinkedIn: https://www.linkedin.com/in/sharmaaaryan

@@ -32,7 +32,7 @@ const SCENARIOS = [
     label: "Nominal Operations",
     tag: "Baseline",
     tagColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-    desc: "Normal published schedule operations • $0 cost variance across 340 airports",
+    desc: "Normal published schedule operations • $0 cost variance across 343 airports",
     impact: "Steady-State Airspace • 0 Disruptions",
   },
 ];

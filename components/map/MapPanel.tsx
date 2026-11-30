@@ -272,7 +272,7 @@ export function MapPanel({
                     <span>Airspace Operating at Normal Baseline</span>
                   </div>
                   <p className="text-[11px] text-slate-300 leading-relaxed font-sans">
-                    All 582,410 published airline schedule legs operating without cascade delay.
+                    All 582,304 published airline schedule legs operating without cascade delay.
                   </p>
                   <div className="pt-2 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[10px] font-mono text-slate-400">
                     <span>Aircraft Routing Intact</span>

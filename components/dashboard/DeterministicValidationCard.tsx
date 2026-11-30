@@ -72,7 +72,7 @@ export function DeterministicValidationCard({
     };
   }, [isBaseline, isMultiHub, recovery, summary]);
 
-  const totalFlights = scenario.meta.recordCounts?.flightLegCount ?? 582410;
+  const totalFlights = scenario.meta.recordCounts?.flightLegCount ?? 582304;
 
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3.5 shadow-xl select-none">
