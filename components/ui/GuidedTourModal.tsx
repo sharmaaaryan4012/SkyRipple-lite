@@ -26,9 +26,9 @@ const TOUR_STEPS: TourStep[] = [
     badge: "TAB 01 OF 03 • TACTICAL RADAR",
     title: "Welcome to SkyRipple OCC",
     description:
-      "Welcome to SkyRipple. This is not just a flight tracker. It is an AI-driven Operations Control Center (OCC) simulator that resolves cascading airline delays across 582,410 flights.",
+      "Welcome to SkyRipple. This is not just a flight tracker. It is an AI-driven Operations Control Center (OCC) simulator that resolves cascading airline delays across 582,304 flights.",
     callout:
-      "Unlike simple radar maps that only track past GPS positions, SkyRipple simulates nationwide schedule cascades and turn delays across 340 airports using discrete-event engines. Select a disruption scenario in the right rail to begin.",
+      "Unlike simple radar maps that only track past GPS positions, SkyRipple simulates nationwide schedule cascades and turn delays across 343 airports using discrete-event engines. Select a disruption scenario in the right rail to begin.",
     icon: (
       <svg className="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
