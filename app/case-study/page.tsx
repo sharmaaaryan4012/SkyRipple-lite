@@ -144,7 +144,7 @@ export default function CaseStudy() {
     <div className="min-h-screen bg-page text-aubergine font-sans selection:bg-gold selection:text-page">
       <nav className="w-full bg-page border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-aubergine-soft hover:text-white transition-colors">
+          <Link href="/" className="flex min-h-11 items-center gap-2 text-aubergine-soft hover:text-white transition-colors">
             <ArrowLeftIcon className="w-4 h-4" />
             <span className="font-medium text-sm">Back to Home</span>
           </Link>
@@ -224,7 +224,7 @@ export default function CaseStudy() {
             <p className="text-white/90 leading-relaxed mb-4">
               The full engine keeps a live Python discrete-event simulator, a real SQLite world model, and Gemini-driven natural-language parsing running behind a FastAPI backend - a five-minute wait for an enterprise-grade calculation. This Lite build is that same engine&apos;s output, pre-computed and packaged as a zero-latency static client, so the analytical depth is instant to explore.
             </p>
-            <Link href="/product-journey" className="inline-flex items-center gap-1.5 text-gold font-medium hover:text-white transition-colors">
+            <Link href="/product-journey" className="inline-flex min-h-11 items-center gap-1.5 text-gold font-medium hover:text-white transition-colors">
               Why I built it this way
               <ArrowRightIcon className="w-4 h-4" />
             </Link>
