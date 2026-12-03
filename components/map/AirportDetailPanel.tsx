@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SheetPortal } from "./SheetPortal";
 import { formatCount, formatSimClock, formatUsd } from "@/lib/format";
 import { SEVERITY_COLORS } from "@/lib/severity";
 import { RangeValue } from "@/components/ui/RangeValue";
@@ -76,6 +77,9 @@ export function AirportDetailPanel({
 
   type AirportTab = "overview" | "departures" | "arrivals";
   const [tab, setTab] = useState<AirportTab>("overview");
+  // Phones open the sheet at a compact height so the map stays visible and
+  // another airport or plane can be tapped; the handle expands it.
+  const [expanded, setExpanded] = useState(false);
   // Departures/Arrivals tabs only exist when there's real per-flight data
   // to show them -- mirrors MapDetailPanel's own "tabs that need data
   // simply don't render" rule (see that component's showTabs). Falls
@@ -86,15 +90,22 @@ export function AirportDetailPanel({
   const activeTab: AirportTab = hasFlightTabs ? tab : "overview";
 
   return (
+    <SheetPortal>
     <div
-      className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] w-full rounded-t-3xl border-t border-slate-700/80 shadow-[0_-16px_48px_rgba(0,0,0,0.95)] bg-slate-900/98 backdrop-blur-2xl flex flex-col overflow-hidden lg:absolute lg:inset-x-auto lg:bottom-auto lg:top-0 lg:right-0 lg:h-full lg:w-[380px] lg:rounded-none lg:border-t-0 lg:border-l lg:border-slate-800 lg:z-50 lg:max-h-full state-transition select-none"
+      className={`fixed inset-x-0 bottom-0 z-50 ${expanded ? "max-h-[85dvh]" : "max-h-[42dvh]"} w-full rounded-t-3xl border-t border-slate-700/80 shadow-[0_-16px_48px_rgba(0,0,0,0.95)] bg-slate-900/98 backdrop-blur-2xl flex flex-col overflow-hidden lg:absolute lg:inset-x-auto lg:bottom-auto lg:top-0 lg:right-0 lg:h-full lg:w-[380px] lg:rounded-none lg:border-t-0 lg:border-l lg:border-slate-800 lg:z-50 lg:max-h-full state-transition select-none`}
       data-testid="airport-detail-panel"
       onTouchStart={(e) => e.stopPropagation()}
     >
       {/* Mobile Touch Drag Pill */}
-      <div className="lg:hidden pt-2.5 pb-1 flex justify-center shrink-0">
-        <div className="w-12 h-1.5 bg-slate-700/80 rounded-full" />
-      </div>
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        aria-label={expanded ? "Shrink details to show the map" : "Expand details"}
+        className="lg:hidden w-full pt-3 pb-2 flex justify-center shrink-0"
+      >
+        <span className="w-12 h-1.5 bg-slate-700/80 rounded-full" />
+      </button>
 
       <div className="flex items-start justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/60 shrink-0">
         <div>
@@ -255,6 +266,7 @@ export function AirportDetailPanel({
         )}
       </div>
     </div>
+    </SheetPortal>
   );
 }
 

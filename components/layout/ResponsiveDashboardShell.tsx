@@ -397,7 +397,7 @@ export function ResponsiveDashboardShell({
                     type="button"
                     onClick={cycleDrawerSnap}
                     aria-label="Cycle drawer height (peek, half, full)"
-                    className="w-full flex flex-col items-center pb-1.5 cursor-pointer touch-manipulation"
+                    className="w-full flex flex-col items-center pt-4 pb-5 -mt-3 -mb-3.5 cursor-pointer touch-manipulation"
                   >
                     <span className="w-12 h-1.5 bg-slate-600 hover:bg-slate-400 rounded-full transition-colors" />
                   </button>

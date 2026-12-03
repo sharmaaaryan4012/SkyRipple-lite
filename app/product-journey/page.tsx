@@ -24,7 +24,7 @@ export default function ProductJourney() {
     <div className="min-h-screen bg-page text-aubergine font-sans selection:bg-gold selection:text-white">
       <nav className="w-full bg-page border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-aubergine-soft hover:text-white transition-colors">
+          <Link href="/" className="flex min-h-11 items-center gap-2 text-aubergine-soft hover:text-white transition-colors">
             <ArrowLeftIcon className="w-4 h-4" />
             <span className="font-medium text-sm">Back to Home</span>
           </Link>
@@ -55,12 +55,12 @@ export default function ProductJourney() {
         
         {/* SIDEBAR */}
         <aside className="hidden md:block md:col-span-3 sticky top-28 self-start">
-          <div className="space-y-3 border-l border-border pl-4">
-            <a href="#section-1" className="block text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">01. Identify the Customer</a>
-            <a href="#section-2" className="block text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">02. Customer Needs</a>
-            <a href="#section-3" className="block text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">03. Ruthless Prioritization</a>
-            <a href="#section-4" className="block text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">04. Two Hard Trade-offs</a>
-            <a href="#section-5" className="block text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">05. Final Positioning</a>
+          <div className="space-y-1 border-l border-border pl-4">
+            <a href="#section-1" className="block py-2 text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">01. Identify the Customer</a>
+            <a href="#section-2" className="block py-2 text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">02. Customer Needs</a>
+            <a href="#section-3" className="block py-2 text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">03. Ruthless Prioritization</a>
+            <a href="#section-4" className="block py-2 text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">04. Two Hard Trade-offs</a>
+            <a href="#section-5" className="block py-2 text-sm text-aubergine-soft hover:text-gold hover:translate-x-1 transition-all">05. Final Positioning</a>
           </div>
         </aside>
 

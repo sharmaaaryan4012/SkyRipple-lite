@@ -20,7 +20,7 @@ export default function PitchDeck() {
   return (
     <div className="min-h-screen bg-page text-aubergine font-body">
       <nav className="p-6 border-b border-border">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-gold transition-colors">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:text-gold transition-colors">
           <ArrowLeftIcon className="w-4 h-4" />
           Back to Home
         </Link>

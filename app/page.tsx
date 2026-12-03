@@ -64,7 +64,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-16">
               <div className="text-xl font-display font-semibold tracking-tight">SkyRipple</div>
-              <a href="https://www.saaryan.com" data-cursor-hover className="text-sm font-medium text-muted hover:text-gold transition-colors flex items-center gap-2">
+              <a href="https://www.saaryan.com" data-cursor-hover className="text-sm font-medium text-muted hover:text-gold transition-colors flex min-h-11 items-center gap-2">
                 <ArrowRightIcon className="w-4 h-4 rotate-180" /> Back to saaryan.com
               </a>
             </div>
